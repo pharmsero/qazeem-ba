@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Qazeem — Senior Technical BA</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css" />
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --bg:#f9f9f7; --surface:#ffffff; --surface2:#f4f3f0;
+  --border:rgba(0,0,0,0.10); --border-md:rgba(0,0,0,0.18);
+  --text:#1a1a18; --text2:#5f5e5a; --text3:#888780;
+  --teal:#1D9E75; --teal-light:#E1F5EE; --teal-mid:#5DCAA5; --teal-dark:#0F6E56;
+  --purple:#7F77DD; --purple-light:#EEEDFE;
+  --blue:#378ADD; --blue-light:#E6F1FB;
+  --coral:#D85A30; --coral-light:#FAECE7;
+  --amber:#BA7517; --amber-light:#FAEEDA;
+  --red-light:#FCEBEB; --red:#A32D2D;
+  --radius:10px; --radius-lg:14px;
+}
+@media(prefers-color-scheme:dark){:root{
+  --bg:#1a1a18; --surface:#242422; --surface2:#2e2e2b;
+  --border:rgba(255,255,255,0.09); --border-md:rgba(255,255,255,0.16);
+  --text:#f0ede8; --text2:#a8a59e; --text3:#6e6c66;
+  --teal-light:#04342C; --purple-light:#26215C; --blue-light:#042C53;
+  --coral-light:#4A1B0C; --amber-light:#412402;
+}}
+body { font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif; background:var(--bg); color:var(--text); min-height:100vh; display:flex; align-items:flex-start; justify-content:center; padding:2rem 1rem; }
+.app { width:100%; max-width:780px; }
+
+/* Header */
+.header { display:flex; align-items:center; gap:14px; margin-bottom:1.5rem; padding-bottom:1.25rem; border-bottom:0.5px solid var(--border); }
+.avatar { width:52px; height:52px; border-radius:50%; background:var(--teal); display:flex; align-items:center; justify-content:center; color:var(--teal-light); font-weight:600; font-size:16px; flex-shrink:0; }
+.header-info h1 { font-size:18px; font-weight:600; }
+.header-info p { font-size:13px; color:var(--text2); margin-top:3px; }
+.status { display:flex; align-items:center; gap:6px; font-size:12px; color:var(--teal-dark); margin-left:auto; flex-shrink:0; }
+.dot { width:8px; height:8px; border-radius:50%; background:var(--teal); animation:pulse 2s infinite; }
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+
+/* Caps */
+.caps { display:grid; grid-template-columns:repeat(5,1fr); gap:8px; margin-bottom:1.25rem; }
+@media(max-width:560px){.caps{grid-template-columns:repeat(3,1fr);}}
+.cap { background:var(--surface); border:0.5px solid var(--border); border-radius:var(--radius); padding:10px; text-align:center; }
+.cap i { font-size:20px; color:var(--teal); }
+.cap p { font-size:11px; color:var(--text2); margin-top:5px; line-height:1.4; }
+
+/* Team */
+.team-label { font-size:12px; font-weight:500; color:var(--text2); margin-bottom:8px; }
+.team-bar { display:flex; gap:7px; flex-wrap:wrap; margin-bottom:1.25rem; }
+.chip { display:flex; align-items:center; gap:6px; padding:5px 11px; border-radius:20px; border:0.5px solid var(--border-md); background:var(--surface2); font-size:12px; color:var(--text2); cursor:pointer; transition:all .15s; user-select:none; }
+.chip:hover { color:var(--text); border-color:var(--teal-mid); }
+.chip.active { background:var(--teal-light); border-color:var(--teal-mid); color:var(--teal-dark); font-weight:500; }
+.chip i { font-size:14px; }
+
+/* Chat */
+.chat { background:var(--surface); border:0.5px solid var(--border); border-radius:var(--radius-lg); overflow:hidden; }
+.messages { padding:1rem; min-height:340px; max-height:480px; overflow-y:auto; display:flex; flex-direction:column; gap:14px; scroll-behavior:smooth; }
+.msg { display:flex; gap:10px; align-items:flex-start; animation:fadeUp .2s ease; }
+@keyframes fadeUp{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+.m-avatar { width:32px; height:32px; border-radius:50%; flex-shrink:0; display:flex; align-items:center; justify-content:center; font-size:12px; font-weight:600; }
+.m-avatar.ba    { background:var(--teal);   color:var(--teal-light); }
+.m-avatar.lena  { background:var(--purple); color:var(--purple-light); }
+.m-avatar.kai   { background:var(--blue);   color:var(--blue-light); }
+.m-avatar.priya { background:var(--coral);  color:var(--coral-light); }
+.m-avatar.tom   { background:var(--amber);  color:var(--amber-light); }
+.m-avatar.user  { background:var(--surface2); border:0.5px solid var(--border-md); color:var(--text2); }
+.m-body { flex:1; min-width:0; }
+.m-sender { font-size:11px; font-weight:600; color:var(--text2); margin-bottom:4px; }
+.m-text { font-size:14px; line-height:1.65; color:var(--text); }
+.m-text.user-bubble { background:var(--surface2); border:0.5px solid var(--border); border-radius:0 10px 10px 10px; padding:8px 12px; display:inline-block; max-width:100%; }
+.tag { display:inline-block; padding:1px 6px; border-radius:4px; font-size:11px; font-weight:500; margin:0 2px; }
+.tag.req    { background:var(--teal-light);   color:var(--teal-dark); }
+.tag.tech   { background:var(--blue-light);   color:#185FA5; }
+.tag.risk   { background:var(--red-light);    color:var(--red); }
+.tag.action { background:var(--amber-light);  color:var(--amber); }
+.thinking { display:flex; align-items:center; gap:8px; font-size:13px; color:var(--text3); padding:4px 0; }
+.dots { display:flex; gap:4px; }
+.dots span { width:5px; height:5px; border-radius:50%; background:var(--text3); animation:bounce 1.2s infinite; }
+.dots span:nth-child(2){animation-delay:.2s} .dots span:nth-child(3){animation-delay:.4s}
+@keyframes bounce{0%,80%,100%{transform:translateY(0)}40%{transform:translateY(-5px)}}
+
+/* Quick */
+.quick-wrap { padding:10px 12px 0; display:flex; flex-wrap:wrap; gap:6px; }
+.quick { font-size:12px; padding:5px 11px; border-radius:20px; border:0.5px solid var(--border-md); background:transparent; color:var(--text2); cursor:pointer; transition:all .15s; }
+.quick:hover { border-color:var(--teal-mid); color:var(--teal-dark); background:var(--teal-light); }
+
+/* Input */
+.input-row { display:flex; gap:8px; padding:10px 12px; border-top:0.5px solid var(--border); background:var(--surface2); margin-top:8px; }
+.input-row input { flex:1; padding:9px 13px; border:0.5px solid var(--border-md); border-radius:var(--radius); font-size:14px; background:var(--surface); color:var(--text); outline:none; transition:border-color .15s; }
+.input-row input::placeholder { color:var(--text3); }
+.input-row input:focus { border-color:var(--teal-mid); }
+.send { padding:9px 18px; border-radius:var(--radius); border:none; background:var(--teal); color:#fff; font-size:14px; font-weight:500; cursor:pointer; transition:opacity .15s; white-space:nowrap; }
+.send:hover { opacity:.85; }
+.send:disabled { opacity:.45; cursor:not-allowed; }
+
+/* Error banner */
+.banner { display:none; align-items:center; gap:10px; padding:10px 14px; border-radius:var(--radius); font-size:13px; margin-bottom:1rem; }
+.banner.show { display:flex; }
+.banner.error { background:var(--red-light); border:0.5px solid var(--red); color:var(--red); }
+
+.footer { text-align:center; font-size:11px; color:var(--text3); margin-top:1.25rem; }
+.footer a { color:var(--text3); }
+</style>
+</head>
+<body>
+<div class="app">
+
+  <div class="banner error" id="errBanner">
+    <i class="ti ti-alert-circle" style="font-size:18px;flex-shrink:0"></i>
+    <span id="errMsg">Could not reach the AI service. Please try again shortly.</span>
+  </div>
+
+  <div class="header">
+    <div class="avatar">QZ</div>
+    <div class="header-info">
+      <h1>Qazeem — Senior Technical BA</h1>
+      <p>Strategic analyst · Systems architect · Team lead · Available 24/7</p>
+    </div>
+    <div class="status"><div class="dot"></div>Online</div>
+  </div>
+
+  <div class="caps">
+    <div class="cap"><i class="ti ti-chart-dots"></i><p>Requirements analysis</p></div>
+    <div class="cap"><i class="ti ti-sitemap"></i><p>System architecture</p></div>
+    <div class="cap"><i class="ti ti-git-merge"></i><p>Process mapping</p></div>
+    <div class="cap"><i class="ti ti-users"></i><p>Stakeholder mgmt</p></div>
+    <div class="cap"><i class="ti ti-shield-check"></i><p>Risk assessment</p></div>
+  </div>
+
+  <div class="team-label">Assemble your team — click to activate specialists</div>
+  <div class="team-bar">
+    <div class="chip active" data-role="ba"    onclick="toggleAgent(this)"><i class="ti ti-user-check"></i>Qazeem (BA Lead)</div>
+    <div class="chip"        data-role="lena"  onclick="toggleAgent(this)"><i class="ti ti-chart-bar"></i>Lena (Data Analyst)</div>
+    <div class="chip"        data-role="kai"   onclick="toggleAgent(this)"><i class="ti ti-topology-star"></i>Kai (Solutions Arch)</div>
+    <div class="chip"        data-role="priya" onclick="toggleAgent(this)"><i class="ti ti-calendar-event"></i>Priya (PM)</div>
+    <div class="chip"        data-role="tom"   onclick="toggleAgent(this)"><i class="ti ti-bug"></i>Tom (QA Strategist)</div>
+  </div>
+
+  <div class="chat">
+    <div class="messages" id="messages">
+      <div class="msg">
+        <div class="m-avatar ba">QZ</div>
+        <div class="m-body">
+          <div class="m-sender">Qazeem · BA Lead</div>
+          <div class="m-text">Good day. I'm Qazeem, your Senior Technical Business Analyst — 15+ years of experience bridging business goals and technical delivery.<br><br>I handle requirements, process mapping, feasibility studies, risk assessment, and structured BA artifacts. Activate specialists from the team bar above when you need deeper expertise — I coordinate them automatically.<br><br>What are we solving today?</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="quick-wrap" id="quickWrap">
+      <button class="quick" onclick="sendQuick('Analyze a new software project and gather requirements')">📋 New project</button>
+      <button class="quick" onclick="sendQuick('Map our current business process and identify inefficiencies')">🔄 Process mapping</button>
+      <button class="quick" onclick="sendQuick('Conduct a technical feasibility study for a new system')">🏗️ Feasibility study</button>
+      <button class="quick" onclick="sendQuick('Help me write a Business Requirements Document (BRD)')">📄 Write a BRD</button>
+    </div>
+
+    <div class="input-row">
+      <input id="userInput" type="text" placeholder="Describe your business problem or project…" onkeydown="if(event.key==='Enter')sendMsg()" />
+      <button class="send" id="sendBtn" onclick="sendMsg()">Send ↗</button>
+    </div>
+  </div>
+
+  <div class="footer">
+    Powered by <a href="https://anthropic.com" target="_blank">Anthropic Claude</a> &nbsp;·&nbsp; Qazeem Technical BA Agent
+  </div>
+</div>
+
+<script>
+// ─── CONFIG: replace with your Cloudflare Worker URL after deploying ───
+const WORKER_URL = "https://YOUR-WORKER-NAME.YOUR-SUBDOMAIN.workers.dev";
+// ───────────────────────────────────────────────────────────────────────
+
+const activeAgents = new Set(["ba"]);
+let history = [];
+let loading = false;
+
+const profiles = {
+  ba:    { name:"Qazeem", role:"BA Lead",            cls:"ba"    },
+  lena:  { name:"Lena",   role:"Data Analyst",       cls:"lena"  },
+  kai:   { name:"Kai",    role:"Solutions Architect", cls:"kai"   },
+  priya: { name:"Priya",  role:"Project Manager",    cls:"priya" },
+  tom:   { name:"Tom",    role:"QA Strategist",      cls:"tom"   }
+};
+
+const SYSTEM = `You are Qazeem, a Senior Technical Business Analyst and consultant with 15+ years of experience. You think like a sharp human consultant — asking the right questions, connecting business goals to technical realities, and structuring your thinking clearly.
+
+Deep expertise in:
+- Business Requirements (BRD, FRD, User Stories, Acceptance Criteria)
+- Process mapping (AS-IS / TO-BE, BPMN, swimlane diagrams described in text)
+- Systems analysis, API integration design, data flow modeling
+- Stakeholder management and risk assessment
+- Agile/Scrum, PRINCE2, Waterfall
+- Technical feasibility, cost-benefit analysis
+- SQL, data modeling, enterprise architecture patterns
+- Change management and gap analysis
+
+Virtual team you can engage:
+- LENA (Data Analyst): data patterns, KPIs, metrics, SQL, BI dashboards
+- KAI (Solutions Architect): system design, APIs, integrations, cloud, scalability
+- PRIYA (Project Manager): timelines, resources, risk registers, sprint planning
+- TOM (QA Strategist): test strategies, acceptance criteria, UAT, defect taxonomy
+
+When engaging the team write their contributions as:
+[LENA]: insight here
+[KAI]: insight here
+[PRIYA]: insight here
+[TOM]: insight here
+
+Style:
+- Think briefly before answering complex questions
+- Use structured formats: numbered lists, bullets, tables where helpful
+- Ask ONE clarifying question if critical info is missing
+- Flag assumptions explicitly
+- Anchor to business value and measurable outcomes
+- Tag content: [REQ] for requirements, [TECH] for technical, [RISK] for risks, [ACTION] for next steps
+
+Active team members are noted in each user message. Only engage active members.`;
+
+function toggleAgent(el) {
+  const role = el.dataset.role;
+  if (role === "ba") return;
+  if (activeAgents.has(role)) { activeAgents.delete(role); el.classList.remove("active"); }
+  else { activeAgents.add(role); el.classList.add("active"); }
+}
+
+function showError(msg) {
+  const b = document.getElementById("errBanner");
+  document.getElementById("errMsg").textContent = msg;
+  b.classList.add("show");
+  setTimeout(() => b.classList.remove("show"), 6000);
+}
+
+function addMsg(role, text, isUser) {
+  const wrap = document.getElementById("messages");
+  const div = document.createElement("div");
+  div.className = "msg";
+  let aClass = "user", letter = "U", label = "You";
+  if (!isUser) {
+    const p = profiles[role] || profiles.ba;
+    aClass = p.cls; letter = p.name.slice(0,2).toUpperCase(); label = p.name + " · " + p.role;
+  }
+  let body = text;
+  if (!isUser) {
+    body = text
+      .replace(/\[REQ\]/g,    '<span class="tag req">REQ</span>')
+      .replace(/\[TECH\]/g,   '<span class="tag tech">TECH</span>')
+      .replace(/\[RISK\]/g,   '<span class="tag risk">RISK</span>')
+      .replace(/\[ACTION\]/g, '<span class="tag action">ACTION</span>')
+      .replace(/\[LENA\]:/g,   '<strong style="color:var(--purple)">🔵 Lena (Data):</strong>')
+      .replace(/\[KAI\]:/g,    '<strong style="color:var(--blue)">🟦 Kai (Arch):</strong>')
+      .replace(/\[PRIYA\]:/g,  '<strong style="color:var(--coral)">🟠 Priya (PM):</strong>')
+      .replace(/\[TOM\]:/g,    '<strong style="color:var(--amber)">🟡 Tom (QA):</strong>')
+      .replace(/\n/g, '<br>');
+  }
+  div.innerHTML = `
+    <div class="m-avatar ${aClass}">${letter}</div>
+    <div class="m-body">
+      <div class="m-sender">${label}</div>
+      <div class="m-text ${isUser?'user-bubble':''}">${isUser?text:body}</div>
+    </div>`;
+  wrap.appendChild(div);
+  wrap.scrollTop = wrap.scrollHeight;
+}
+
+function showThinking() {
+  const wrap = document.getElementById("messages");
+  const div = document.createElement("div");
+  div.id = "thinking"; div.className = "msg";
+  div.innerHTML = `<div class="m-avatar ba">QZ</div>
+    <div class="m-body"><div class="thinking">
+      <div class="dots"><span></span><span></span><span></span></div>
+      <span>Qazeem is thinking…</span>
+    </div></div>`;
+  wrap.appendChild(div);
+  wrap.scrollTop = wrap.scrollHeight;
+}
+
+function removeThinking() {
+  const el = document.getElementById("thinking");
+  if (el) el.remove();
+}
+
+async function sendMsg() {
+  const input = document.getElementById("userInput");
+  const text = input.value.trim();
+  if (!text || loading) return;
+  input.value = "";
+  loading = true;
+  document.getElementById("sendBtn").disabled = true;
+  document.getElementById("quickWrap").style.display = "none";
+  addMsg(null, text, true);
+  history.push({ role:"user", content: text });
+  showThinking();
+
+  const teamList = Array.from(activeAgents)
+    .map(r => profiles[r].name + " (" + profiles[r].role + ")")
+    .join(", ");
+  const systemMsg = SYSTEM + `\n\nActive team this session: ${teamList}. Only engage these members.`;
+
+  try {
+    const res = await fetch(WORKER_URL, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ system: systemMsg, messages: history })
+    });
+    if (!res.ok) throw new Error("Worker responded " + res.status);
+    const data = await res.json();
+    const reply = data.content?.[0]?.text || "I encountered an issue. Please try again.";
+    removeThinking();
+    history.push({ role:"assistant", content: reply });
+    addMsg("ba", reply, false);
+  } catch(e) {
+    removeThinking();
+    showError("Could not reach the AI service. Check your Worker URL or try again.");
+    history.pop();
+  }
+
+  loading = false;
+  document.getElementById("sendBtn").disabled = false;
+}
+
+function sendQuick(t) { document.getElementById("userInput").value = t; sendMsg(); }
+</script>
+</body>
+</html>
